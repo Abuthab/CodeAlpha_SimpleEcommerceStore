@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha Store — Simple E-commerce</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand" onclick="showHome()">🛍️ CodeAlpha <span>Store</span></div>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Search products..." />
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" onclick="showOrders()">My Orders</button>
+      <button class="nav-btn" id="authBtn" onclick="openAuth()">Login</button>
+      <button class="cart-btn" onclick="toggleCart(true)">
+        Cart <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CODEALPHA FULL STACK TASK 1</p>
+        <h1>Simple shopping,<br />mass experience.</h1>
+        <p>Browse products, add them to your cart and place your order in a few clicks.</p>
+      </div>
+      <div class="hero-emoji">🛒</div>
+    </section>
+
+    <section id="homeView">
+      <div class="filters" id="categoryFilters"></div>
+      <h2 class="section-title">Products</h2>
+      <div id="productGrid" class="product-grid"></div>
+      <p id="emptyMessage" class="empty hidden">No products found.</p>
+    </section>
+
+    <section id="productView" class="hidden"></section>
+
+    <section id="ordersView" class="hidden">
+      <button class="back-btn" onclick="showHome()">← Back to products</button>
+      <h2 class="section-title">My Orders</h2>
+      <div id="ordersList"></div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <textarea id="addressInput" rows="3" placeholder="Delivery address"></textarea>
+      <button class="primary-btn full" onclick="checkout()">Place Order</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay hidden" onclick="closeAll()"></div>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-btn modal-close" onclick="closeAuth()">✕</button>
+      <h2 id="authTitle">Login</h2>
+      <form id="authForm">
+        <input id="nameInput" type="text" placeholder="Your name" class="hidden" />
+        <input id="emailInput" type="email" placeholder="Email" required />
+        <input id="passwordInput" type="password" placeholder="Password" required />
+        <button class="primary-btn full" type="submit" id="authSubmit">Login</button>
+      </form>
+      <p class="auth-switch">
+        <span id="authSwitchText">New user?</span>
+        <button class="link-btn" onclick="toggleAuthMode()" id="authSwitchBtn">Create account</button>
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer>Built for CodeAlpha Full Stack Development Internship — Task 1</footer>
+  <script src="app.js"></script>
+</body>
+</html>
